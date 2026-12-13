@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [7.1.2] - 2026-12-13
 
 - demo: asks at the start whether to run in dummy mode (inline script `dummy_question`, which sets `et_dummy`; the init item has dummy mode `[et_dummy]`), instead of always running in dummy mode; the question is asked in the prepare phase, because the init item reads dummy mode in its own prepare phase; on a Linux system the kernel parameter `devjam.et_dummy=yes` or `=no` skips it
 
@@ -256,7 +256,8 @@ Lots of polishing
 
 Initial release of OpenSesame Eye Tracking plugin with Titta.
 
-[Unreleased]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.1...HEAD
+[Unreleased]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.2...HEAD
+[7.1.2]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.1...7.1.2
 [7.1.1]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.0...7.1.1
 [7.1.0]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.0.6...7.1.0
 [7.0.6]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.0.5...7.0.6
