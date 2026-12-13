@@ -1,3 +1,9 @@
+opensesame-plugin-titta-eyetracking (7.1.3-1) trixie; urgency=medium
+
+  * New upstream release.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Sun, 13 Dec 2026 16:39:57 +0100
+
 opensesame-plugin-titta-eyetracking (7.1.2-1) trixie; urgency=medium
 
   * New upstream release.
