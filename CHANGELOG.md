@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [7.1.2] - 2026-12-13
+
+- demo: asks at the start whether to run in dummy mode (inline script `dummy_question`, which sets `et_dummy`; the init item has dummy mode `[et_dummy]`), instead of always running in dummy mode; the question is asked in the prepare phase, because the init item reads dummy mode in its own prepare phase; on a Linux system the kernel parameter `devjam.et_dummy=yes` or `=no` skips it
+
 ## [7.1.1] - 2026-11-17
 
 - fixed: on Windows with Python 3.12 or later (e.g. the Python 3.13 installer of OpenSesame 4.1.22), Titta's calibration stopped at its first text with `ctypes.ArgumentError: argument 5: TypeError: expected LP_c_ubyte instance`: a bug in pyglet 1.x, which PsychoPy uses on Windows (since Python 3.12 `ctypes.wintypes.BYTE` is unsigned); the init item now works around it
@@ -252,7 +256,8 @@ Lots of polishing
 
 Initial release of OpenSesame Eye Tracking plugin with Titta.
 
-[Unreleased]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.1...HEAD
+[Unreleased]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.2...HEAD
+[7.1.2]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.1...7.1.2
 [7.1.1]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.0...7.1.1
 [7.1.0]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.0.6...7.1.0
 [7.0.6]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.0.5...7.0.6
