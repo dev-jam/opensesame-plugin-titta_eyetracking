@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [7.1.3] - 2026-12-13
+
+- demo: new welcome, instruction, break and end screens in one layout that scales with the width (designed at 1920x1080), an instruction before every block, the balls are now the last block (advertisements, then balls), only space continues after an instruction; stimuli and instruction screens for 1920x1080 and 3840x2160, listed in the experiment variable `devjam_resolutions`; the fixation cross scales with the width (24 px arms, 6 px lines at 1920x1080); it is the "simple demo" of the CLS lab validation toolbox
+
 ## [7.1.2] - 2026-12-13
 
 - demo: asks at the start whether to run in dummy mode (inline script `dummy_question`, which sets `et_dummy`; the init item has dummy mode `[et_dummy]`), instead of always running in dummy mode; the question is asked in the prepare phase, because the init item reads dummy mode in its own prepare phase; on a Linux system the kernel parameter `devjam.et_dummy=yes` or `=no` skips it
@@ -256,7 +260,8 @@ Lots of polishing
 
 Initial release of OpenSesame Eye Tracking plugin with Titta.
 
-[Unreleased]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.2...HEAD
+[Unreleased]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.3...HEAD
+[7.1.3]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.2...7.1.3
 [7.1.2]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.1...7.1.2
 [7.1.1]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.0...7.1.1
 [7.1.0]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.0.6...7.1.0
