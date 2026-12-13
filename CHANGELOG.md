@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- demo: new welcome, instruction, break and end screens in one layout that scales with the width (designed at 1920x1080), an instruction before every block, the balls are now the last block (advertisements, then balls), only space continues after an instruction; stimuli and instruction screens for 1920x1080 and 3840x2160, listed in the experiment variable `devjam_resolutions`; the fixation cross scales with the width (24 px arms, 6 px lines at 1920x1080); it is the "simple demo" of the CLS lab validation toolbox
+
 ## [7.1.2] - 2026-12-13
 
 - demo: asks at the start whether to run in dummy mode (inline script `dummy_question`, which sets `et_dummy`; the init item has dummy mode `[et_dummy]`), instead of always running in dummy mode; the question is asked in the prepare phase, because the init item reads dummy mode in its own prepare phase; on a Linux system the kernel parameter `devjam.et_dummy=yes` or `=no` skips it
