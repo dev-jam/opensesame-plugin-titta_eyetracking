@@ -245,6 +245,7 @@ class TittaInit(TittaItem):
 
 class QtTittaInit(TittaInit, QtTittaItem):
 
+    scroll_controls = True
     dependent_controls = {
         'checkbox_sampling_rate_manual': ['line_edit_sampling_rate'],
         'checkbox_calibration_manual': [
