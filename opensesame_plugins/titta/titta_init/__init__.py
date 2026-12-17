@@ -24,7 +24,7 @@ controls = [
     }, {
         "type": "combobox",
         "var": "tracker",
-        "label": "Select Eye Tracker",
+        "label": "Model",
         "options": [
             "Tobii Pro Spectrum",
             "Tobii Pro Fusion",
@@ -46,19 +46,19 @@ controls = [
     }, {
         "type": "line_edit",
         "var": "tracker_address",
-        "label": "Eye Tracker Address (optional)",
+        "label": "Address (empty: auto-detect)",
         "name": "line_edit_tracker_address",
         "tooltip": "IP address or empty to auto-detect"
     }, {
         "type": "checkbox",
         "var": "sampling_rate_manual",
-        "label": "Manual Sampling Rate",
+        "label": "Manual sampling rate",
         "name": "checkbox_sampling_rate_manual",
         "tooltip": "Enable manual sampling rate"
     }, {
         "type": "line_edit",
         "var": "sampling_rate",
-        "label": "Sampling Rate (Hz)",
+        "label": "Sampling rate (Hz)",
         "name": "line_edit_sampling_rate",
         "tooltip": "Integer value"
     }, {
@@ -75,13 +75,13 @@ controls = [
     }, {
         "type": "checkbox",
         "var": "bimonocular_calibration",
-        "label": "Bimonocular Calibration",
+        "label": "Bimonocular calibration",
         "name": "checkbox_bimonocular_calibration",
         "tooltip": "Bimonocular Calibration"
     }, {
         "type": "combobox",
         "var": "ncalibration_targets",
-        "label": "Number of calibration targets",
+        "label": "Number of targets",
         "options": [
             "0",
             "1",
@@ -94,19 +94,19 @@ controls = [
     }, {
         "type": "checkbox",
         "var": "record_eye_images_during_calibration",
-        "label": "Record eye images during calibration",
+        "label": "Record eye images",
         "name": "checkbox_record_eye_images_during_calibration",
         "tooltip": "Record eye images during calibration"
     }, {
         "type": "checkbox",
         "var": "calibration_manual",
-        "label": "Manual calibration settings",
+        "label": "Manual settings",
         "name": "checkbox_calibration_manual",
         "tooltip": "Enable manual calibration settings"
     }, {
         "type": "combobox",
         "var": "calibration_dot",
-        "label": "Calibration dot type",
+        "label": "Dot type",
         "options": [
             "Thaler (default)",
             "Black"
@@ -116,25 +116,25 @@ controls = [
     }, {
         "type": "line_edit",
         "var": "calibration_dot_size",
-        "label": "Calibration dot size (pixels)",
+        "label": "Dot size (px)",
         "name": "line_edit_calibration_dot_size",
         "tooltip": "Integer value"
     }, {
         "type": "checkbox",
         "var": "calibration_animate",
-        "label": "Animate calibration",
+        "label": "Animated dots",
         "name": "checkbox_calibration_animate",
         "tooltip": "Static or animated calibration dots"
     }, {
         "type": "line_edit",
         "var": "calibration_pacing_interval",
-        "label": "Calibration pacing interval (s, at least 0.8)",
+        "label": "Pacing interval (s, at least 0.8)",
         "name": "line_edit_calibration_pacing_interval",
         "tooltip": "How long to present the target at calibration/validation location until samples are collected (Float value)"
     }, {
         "type": "combobox",
         "var": "calibration_auto_pace",
-        "label": "Calibration auto pace",
+        "label": "Auto pace",
         "options": [
             "Space bar",
             "Semi autoaccept",
@@ -151,31 +151,31 @@ controls = [
     }, {
         "type": "checkbox",
         "var": "headbox_manual",
-        "label": "Manual 3D location of the headbox center",
+        "label": "Manual center (3D location)",
         "name": "checkbox_headbox_manual",
         "tooltip": "3D location of the headbox center (position of head circle)"
     }, {
         "type": "line_edit",
         "var": "head_box_center_x",
-        "label": "Head box center X (mm)",
+        "label": "Center X (mm)",
         "name": "line_edit_head_box_center_x",
         "tooltip": "X coordinate in user coordinate system (UCS, in mm)"
     }, {
         "type": "line_edit",
         "var": "head_box_center_y",
-        "label": "Head box center Y (mm)",
+        "label": "Center Y (mm)",
         "name": "line_edit_head_box_center_y",
         "tooltip": "Y coordinate in user coordinate system (UCS, in mm)"
     }, {
         "type": "line_edit",
         "var": "head_box_center_z",
-        "label": "Head box center Z (mm)",
+        "label": "Center Z (mm)",
         "name": "line_edit_head_box_center_z",
         "tooltip": "Z coordinate in user coordinate system (UCS, in mm)"
     }, {
         "type": "checkbox",
         "var": "operator",
-        "label": "Operator Screen",
+        "label": "Use an operator screen",
         "name": "checkbox_operator",
         "tooltip": "Enable operator screen"
     }, {
@@ -193,19 +193,19 @@ controls = [
     }, {
         "type": "line_edit",
         "var": "xres",
-        "label": "Resolution X (pxs)",
+        "label": "Resolution X (px)",
         "name": "line_edit_xres",
         "tooltip": "Value in pxs"
     }, {
         "type": "line_edit",
         "var": "yres",
-        "label": "Resolution Y (pxs)",
+        "label": "Resolution Y (px)",
         "name": "line_edit_yres",
         "tooltip": "Value in pxs"
     }, {
         "type": "checkbox",
         "var": "waitblanking",
-        "label": "Enable waitBlanking on operator screen",
+        "label": "Enable waitBlanking",
         "name": "checkbox_waitblanking",
         "tooltip": "Enable waitBlanking on operator screen"
     }, {
