@@ -246,6 +246,48 @@ class TittaInit(TittaItem):
 class QtTittaInit(TittaInit, QtTittaItem):
 
     scroll_controls = True
+    control_groups = [
+        [
+            ('General', [
+                'checkbox_dummy_mode',
+                'checkbox_verbose_mode',
+            ]),
+            ('Eye tracker', [
+                'combobox_tracker',
+                'line_edit_tracker_address',
+                'combobox_tracking_mode',
+                'checkbox_sampling_rate_manual',
+                'line_edit_sampling_rate',
+            ]),
+            ('Operator screen', [
+                'checkbox_operator',
+                'line_edit_screen_name',
+                'line_edit_screen_nr',
+                'line_edit_xres',
+                'line_edit_yres',
+                'checkbox_waitblanking',
+            ]),
+        ], [
+            ('Calibration', [
+                'combobox_ncal',
+                'checkbox_bimonocular_calibration',
+                'checkbox_record_eye_images_during_calibration',
+                'checkbox_calibration_manual',
+                'combobox_calibration_dot',
+                'line_edit_calibration_dot_size',
+                'checkbox_calibration_animate',
+                'line_edit_calibration_pacing_interval',
+                'combobox_calibration_auto_pace',
+                'line_edit_calibration_movement_duration',
+            ]),
+            ('Head box', [
+                'checkbox_headbox_manual',
+                'line_edit_head_box_center_x',
+                'line_edit_head_box_center_y',
+                'line_edit_head_box_center_z',
+            ]),
+        ],
+    ]
     dependent_controls = {
         'checkbox_sampling_rate_manual': ['line_edit_sampling_rate'],
         'checkbox_calibration_manual': [

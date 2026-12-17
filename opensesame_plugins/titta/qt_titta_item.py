@@ -24,13 +24,14 @@ __license__ = "GPL-3.0-or-later"
 
 from libopensesame.oslogging import oslogger
 from libqtopensesame.items.qtautoplugin import QtAutoPlugin
-from qtpy import QtWidgets
+from qtpy import QtCore, QtWidgets
 
 
 class QtTittaItem(QtAutoPlugin):
     """GUI base class of the Titta items. Enables controls only while their
     checkbox is checked; subclasses list them in `dependent_controls`.
-    Subclasses with many controls set `scroll_controls`.
+    Subclasses with many controls set `scroll_controls` and can arrange
+    them in `control_groups`.
     """
 
     # {checkbox name: [names of the controls it enables]}
@@ -39,6 +40,9 @@ class QtTittaItem(QtAutoPlugin):
     # pane is lower than the controls need, it squeezes every row and the
     # texts are cut off.
     scroll_controls = False
+    # Group boxes in columns: [[(group title, [control names]), ...], ...],
+    # one list per column. Controls that are in no group stay above them.
+    control_groups = []
 
     def __init__(self, plugin_file):
         super().__init__(plugin_file)
@@ -46,8 +50,64 @@ class QtTittaItem(QtAutoPlugin):
 
     def init_edit_widget(self):
         super().init_edit_widget()
+        if self.control_groups:
+            self._group_controls()
         if self.scroll_controls:
             self._put_controls_in_scroll_area()
+
+    def _group_controls(self):
+        # QtPlugin.add_control() puts each control as a row in edit_grid, a
+        # QFormLayout (OpenSesame 4.0.37 and 4.1.25)
+        form = getattr(self, 'edit_grid', None)
+        if not isinstance(form, QtWidgets.QFormLayout):
+            oslogger.warning(
+                f'{self.name}: unknown layout of the item controls, they are '
+                f'not grouped')
+            return
+        columns = QtWidgets.QHBoxLayout()
+        columns.setContentsMargins(0, 0, 0, 0)
+        columns.setSpacing(2 * form.horizontalSpacing())
+        for column in self.control_groups:
+            column_widget = QtWidgets.QWidget()
+            # The line edits expand horizontally; the column doesn't
+            column_widget.setSizePolicy(
+                QtWidgets.QSizePolicy.Maximum, QtWidgets.QSizePolicy.Preferred)
+            column_layout = QtWidgets.QVBoxLayout(column_widget)
+            column_layout.setContentsMargins(0, 0, 0, 0)
+            column_layout.setSpacing(form.verticalSpacing())
+            labels = []
+            for title, names in column:
+                group = QtWidgets.QGroupBox(title)
+                group_form = QtWidgets.QFormLayout(group)
+                group_form.setLabelAlignment(form.labelAlignment())
+                group_form.setFieldGrowthPolicy(form.fieldGrowthPolicy())
+                group_form.setHorizontalSpacing(form.horizontalSpacing())
+                group_form.setVerticalSpacing(form.verticalSpacing())
+                for name in names:
+                    label, field = self._take_row(form, getattr(self, name))
+                    group_form.addRow(label, field)
+                    labels.append(label)
+                column_layout.addWidget(group)
+            column_layout.addStretch()
+            # Align the fields of all groups in a column
+            width = max(label.sizeHint().width() for label in labels)
+            for label in labels:
+                label.setMinimumWidth(width)
+            columns.addWidget(column_widget, 0, QtCore.Qt.AlignTop)
+        columns.addStretch()
+        columns_widget = QtWidgets.QWidget()
+        columns_widget.setLayout(columns)
+        form.addRow(columns_widget)
+
+    @staticmethod
+    def _take_row(form, widget):
+        # A control with `info` is inside a container widget
+        row, _ = form.getWidgetPosition(widget)
+        while row < 0:
+            widget = widget.parentWidget()
+            row, _ = form.getWidgetPosition(widget)
+        taken = form.takeRow(row)
+        return taken.labelItem.widget(), taken.fieldItem.widget()
 
     def _put_controls_in_scroll_area(self):
         # edit_vbox holds the form with the controls, the texts and a
