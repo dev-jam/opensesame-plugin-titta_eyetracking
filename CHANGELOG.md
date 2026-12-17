@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - fixed: in the init item the rows of the controls were squeezed and their texts cut off when the item pane was lower than the controls need (e.g. at 1920x1080); the controls are now in a scroll area
 - changed: the controls of the init item are in groups (general, eye tracker, operator screen; calibration, head box) in two columns, with shorter labels; variables and settings are unchanged
+- changed: when the item pane is too narrow for the two columns of the init item, the groups are shown in one column
 
 ## [7.1.3] - 2026-12-13
 

@@ -47,6 +47,10 @@ class QtTittaItem(QtAutoPlugin):
     def __init__(self, plugin_file):
         super().__init__(plugin_file)
         self._need_to_connect = True
+        # Set by _group_controls()
+        self._group_columns = []
+        self._group_grid = None
+        self._group_stacked = False
 
     def init_edit_widget(self):
         super().init_edit_widget()
@@ -64,9 +68,10 @@ class QtTittaItem(QtAutoPlugin):
                 f'{self.name}: unknown layout of the item controls, they are '
                 f'not grouped')
             return
-        columns = QtWidgets.QHBoxLayout()
-        columns.setContentsMargins(0, 0, 0, 0)
-        columns.setSpacing(2 * form.horizontalSpacing())
+        grid = QtWidgets.QGridLayout()
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setHorizontalSpacing(2 * form.horizontalSpacing())
+        grid.setVerticalSpacing(form.verticalSpacing())
         for column in self.control_groups:
             column_widget = QtWidgets.QWidget()
             # The line edits expand horizontally; the column doesn't
@@ -93,11 +98,34 @@ class QtTittaItem(QtAutoPlugin):
             width = max(label.sizeHint().width() for label in labels)
             for label in labels:
                 label.setMinimumWidth(width)
-            columns.addWidget(column_widget, 0, QtCore.Qt.AlignTop)
-        columns.addStretch()
-        columns_widget = QtWidgets.QWidget()
-        columns_widget.setLayout(columns)
-        form.addRow(columns_widget)
+            grid.addWidget(column_widget, 0, len(self._group_columns),
+                           QtCore.Qt.AlignTop)
+            self._group_columns.append(column_widget)
+        # Columns stay at the left
+        grid.setColumnStretch(len(self._group_columns), 1)
+        self._group_grid = grid
+        grid_widget = QtWidgets.QWidget()
+        grid_widget.setLayout(grid)
+        form.addRow(grid_widget)
+
+    def _stack_columns(self, width):
+        """Puts the columns below each other when they don't fit next to each
+        other in `width` pixels, and next to each other again when they do.
+        """
+        if len(self._group_columns) < 2:
+            return
+        grid = self._group_grid
+        needed = sum(column.minimumSizeHint().width()
+                     for column in self._group_columns)
+        needed += grid.horizontalSpacing() * (len(self._group_columns) - 1)
+        stacked = width < needed
+        if stacked == self._group_stacked:
+            return
+        self._group_stacked = stacked
+        for i, column in enumerate(self._group_columns):
+            grid.removeWidget(column)
+            row, col = (i, 0) if stacked else (0, i)
+            grid.addWidget(column, row, col, QtCore.Qt.AlignTop)
 
     @staticmethod
     def _take_row(form, widget):
@@ -131,7 +159,7 @@ class QtTittaItem(QtAutoPlugin):
                 layout.addLayout(entry.layout())
             else:
                 layout.addStretch()
-        scroll_area = QtWidgets.QScrollArea()
+        scroll_area = _ScrollArea(self._stack_columns)
         scroll_area.setWidgetResizable(True)
         scroll_area.setFrameShape(QtWidgets.QFrame.NoFrame)
         scroll_area.setWidget(content)
@@ -156,3 +184,21 @@ class QtTittaItem(QtAutoPlugin):
                 getattr(self, control).setEnabled(
                     getattr(self, checkbox).isChecked())
         return widget
+
+
+class _ScrollArea(QtWidgets.QScrollArea):
+    """A scroll area that passes the width for its contents to a function
+    each time it is resized. The width of the vertical scroll bar is always
+    subtracted, so the result doesn't change when the scroll bar comes or
+    goes.
+    """
+
+    def __init__(self, on_resize):
+        super().__init__()
+        self._on_resize = on_resize
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._on_resize(
+            event.size().width() - 2 * self.frameWidth()
+            - self.verticalScrollBar().sizeHint().width())
