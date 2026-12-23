@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [7.1.5] - 2026-12-23
 
 - fixed: the first picture shown by the plot gaze item could be distorted on Linux with X11; the first plot gaze item reads the screen once when it is prepared, like the screenshot plugin
 
@@ -270,7 +270,8 @@ Lots of polishing
 
 Initial release of OpenSesame Eye Tracking plugin with Titta.
 
-[Unreleased]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.4...HEAD
+[Unreleased]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.5...HEAD
+[7.1.5]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.4...7.1.5
 [7.1.4]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.3...7.1.4
 [7.1.3]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.2...7.1.3
 [7.1.2]: https://github.com/dev-jam/opensesame-plugin-titta_eyetracking/compare/7.1.1...7.1.2
