@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- fixed: the first picture shown by the plot gaze item could be distorted on Linux with X11; the first plot gaze item reads the screen once when it is prepared, like the screenshot plugin
+
 ## [7.1.4] - 2026-12-17
 
 - fixed: in the init item the rows of the controls were squeezed and their texts cut off when the item pane was lower than the controls need (e.g. at 1920x1080); the controls are now in a scroll area

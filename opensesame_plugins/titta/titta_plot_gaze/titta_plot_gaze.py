@@ -55,6 +55,14 @@ class TittaPlotGaze(TittaItem):
         self._check_init()
         self._init_var()
 
+        if not getattr(self.experiment, '_screenshot_front_read', False):
+            # Mesa on X11 (DRI3) fills its copy of the front buffer at the
+            # first read, which can be corrupt, and keeps it up to date from
+            # the next flip on: read once before the stimulus is shown. The
+            # screenshot plugin does the same and shares this flag
+            self.experiment.window._getFrame()
+            self.experiment._screenshot_front_read = True
+
     def run(self):
         from psychopy import visual
 
